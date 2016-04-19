@@ -57,11 +57,17 @@ Antes de iniciar con el código un par de cosas que me gustaría aclarar (el que
 Ahora antes de ir a los bifes, me gustaría intentar explicar como entiendo yo que funciona Django Rest Framework o como es la forma en que nos agiliza la construcción de una API. La idea es llegar a obtener un conjunto de recursos del tipo:
 
 `http://mi_dominio/mi_recurso/<PK>` 
+
 dentro del cual podamos realizar las siguientes operaciones http
+
 `GET a http://mi_dominio/mi_recurso/` : esperando obtener un lista de objetos del tipo mi_recurso
+
 `GET a http://mi_dominio/mi_recurso/Id` : esperando obtener el objeto del tipo mi_recurso con id = Id 
+
 `POST a http://mi_dominio/mi_recurso/` : esperando construir un nuevo objeto del tipo mi_recurso y como respuesta obtener esta nueva instancia
+
 `UPDATE a http://mi_dominio/mi_recurso/Id` : esperando actualizar los datos del recurso con id = Id 
+
 
 Dentro de la mayoría de los casos, estos recursos van a estar persistidos en la base de datos y lo que se va a obtener y enviar a la api, es una representación de los mismo en formato json. Como mi idea es dar un muy breve introducción a DRF voy a mantenerme en esta mayoria de casos. Vamos a armar un par de recursos, persistirlos en la base de datos y armar una api para los mismos.
 Hasta el momento se podría entender lo que tenemos como algo parecido a la siguiente imagen
