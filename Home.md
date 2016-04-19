@@ -15,6 +15,7 @@ Luego para correr el entorno y empezar a programar nuestra api alcanza con bajar
 Dentro de la carpeta deseada
     git clone https://github.com/andresramirezmiori/simple_api_tutorial.git
 Esto bajará una carpeta llamada **simple_api_tutorial** con la siguiente estructura de archivos
+
     ├── django
     │   ├── Dockerfile
     │   ├── requirements.txt
@@ -31,6 +32,7 @@ A grandes rasgos y sin entrar en mucho detalle tenemos:
 * Archivo docker-compose.yml: Con este archivo se indica como correr todo el entorno y linkear los diferentes containers.
 
 Entramos en la carpeta creada y corremos el entorno:
+
     cd simple_api_tutorial
     docker-compose up -d
 
