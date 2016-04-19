@@ -48,19 +48,21 @@ Con este último comando debería bajarse el container correspondiente a **postg
 Obteniendo al menos las imagenes simpleapitutorial_django_1 y simpleapitutorial_db_1 en la lista de imagenes que estan corriendo. Con esto ya tenemos **postgres**, **django**, **python**, **django rest framework** y otras dependencias, que utilizaremos al momento de construir la api, corriendo en nuestra pc y listo iniciar nuestro proyecto.
 
 ##Pre-Código:
-Antes de iniciar con el código un par de cosas que me gustaría aclarar (el que quiera puede ir directo a la parte del código). Django Rest Framework corre dentro de Django que es un framework MVC de python. Dentro de Django la práctica normal es crear un proyecto y dentro del mismo crear los módulos correspondientes al mismo, y como en la mayoria de los frameworks posee: 
-Un ORM para abstraer las consultas con la base de datos, sin que el lenguaje de las mismas dependa del motor de base de datos que se está utilizando, 
-Una forma de escribir vistas y un lenguaje para extender html pasando variables y realizando condiciones/bucles dentro del mismo 
-Una forma de enrutar las peticiones a las distintas vistas a retornar
-Un sistema de autenticación y permisos
-etc 
-Ahora antes de ir a los bifes, me gustaría intentar explicar como entiendo yo que funciona Django Rest Framework o como es la forma en que nos agiliza la construcción de una API. O sea, la idea es llegar a obtener un conjunto de recursos del tipo:
-http://mi_dominio/mi_recurso/<PK> 
+Antes de iniciar con el código un par de cosas que me gustaría aclarar (el que quiera puede ir directo a la parte del código). Django Rest Framework corre dentro de Django que es un framework MVC de python. Dentro de Django, la práctica normal es crear un proyecto y dentro del mismo crear los módulos correspondientes al mismo, y como en la mayoria de los frameworks posee: 
+* Un ORM para abstraer las consultas con la base de datos, sin que el lenguaje de las mismas dependa del motor de base de datos que se está utilizando, 
+* Una forma de escribir vistas y un lenguaje para extender html pasando variables y realizando condiciones/bucles dentro del mismo 
+* Una forma de enrutar las peticiones a las distintas vistas a retornar
+* Un sistema de autenticación y permisos
+* etc 
+Ahora antes de ir a los bifes, me gustaría intentar explicar como entiendo yo que funciona Django Rest Framework o como es la forma en que nos agiliza la construcción de una API. La idea es llegar a obtener un conjunto de recursos del tipo:
+
+`http://mi_dominio/mi_recurso/<PK>` 
 dentro del cual podamos realizar las siguientes operaciones http
-GET a http://mi_dominio/mi_recurso/ : esperando obtener un lista de objetos del tipo mi_recurso
-GET a http://mi_dominio/mi_recurso/Id : esperando obtener el objeto del tipo mi_recurso con id = Id 
-POST a http://mi_dominio/mi_recurso/ : esperando construir un nuevo objeto del tipo mi_recurso y como respuesta obtener esta nueva instancia
-UPDATE a http://mi_dominio/mi_recurso/Id : esperando actualizar los datos del recurso con id = Id 
+`GET a http://mi_dominio/mi_recurso/` : esperando obtener un lista de objetos del tipo mi_recurso
+`GET a http://mi_dominio/mi_recurso/Id` : esperando obtener el objeto del tipo mi_recurso con id = Id 
+`POST a http://mi_dominio/mi_recurso/` : esperando construir un nuevo objeto del tipo mi_recurso y como respuesta obtener esta nueva instancia
+`UPDATE a http://mi_dominio/mi_recurso/Id` : esperando actualizar los datos del recurso con id = Id 
+
 Dentro de la mayoría de los casos, estos recursos van a estar persistidos en la base de datos y lo que se va a obtener y enviar a la api, es una representación de los mismo en formato json. Como mi idea es dar un muy breve introducción a DRF voy a mantenerme en esta mayoria de casos. Vamos a armar un par de recursos, persistirlos en la base de datos y armar una api para los mismos.
 Hasta el momento se podría entender lo que tenemos como algo parecido a la siguiente imagen
 
@@ -339,4 +341,3 @@ Django: https://docs.djangoproject.com/es/1.9/intro/tutorial01/ Tutorial oficial
 Django Rest Framework: http://www.django-rest-framework.org/#quickstart Tutorial official de django rest framework, la verdad que es muy completo y leer provee muchas herramientas a la hora de realizar api, más que nada cuando uno se quiere desviar un poco del curso normal 
 Docker: https://github.com/docker/docker-birthday-3 tutorial que saco docker por su tercer aniversario, da una idea muy clara de como docker puede agilisar el desarrollo mostrando un entorno que utiliza 4 lenguajes distintos y una base de datos
 Docker-compose: https://docs.docker.com/compose/gettingstarted/ al final trae un par de quick start con ejemplos de django, rails y WordPress
-
