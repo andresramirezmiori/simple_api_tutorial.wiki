@@ -163,6 +163,7 @@ sudo chown -R $USER:$USER ./
 Al crear este nuevo módulo tenemos que habilitarlo y de paso también habilitamos django rest framework para que podamos utilizarlo desde nuestro proyecto django. Los módulos/aplicaciones habilitados en django se especifican dentro del archivo settings.py, que es el mismo archivo donde pusimos la configuración de la base de datos.
 
 Reemplazamos:
+'''python
 INSTALLED_APPS = (
     'django.contrib.admin',
     'django.contrib.auth',
@@ -171,7 +172,7 @@ INSTALLED_APPS = (
     'django.contrib.messages',
     'django.contrib.staticfiles',
 )
-
+'''
 Por 
 INSTALLED_APPS = (
     'django.contrib.admin',
