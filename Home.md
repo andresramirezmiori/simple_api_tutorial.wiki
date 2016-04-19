@@ -150,20 +150,22 @@ Código:
 Ahora si, como no pienso ser original vamos a escribir el código correspondiente a un blog, que va a tener solo dos modelos Post y Comentario. La idea es que los usuarios puedan crear Post y hacer comentarios a los mismo. Algunas de las decisiones no van a ser las más acertadas  pero la idea no es venderle esto a nadie, y cada uno puedo modificar el código a su antojo. Antes de iniciar entonces creemos dentro del proyecto el módulo (app) Blog. Para esto interrumpimos el servidor django con Ctrl+C dentro del container, y corremos: 
 python manage.py startapp blog 
 Esto va a crear una carpeta llamada blog con la siguiente estructura de archivos
-blog
-├── admin.py
-├── __init__.py
-├── migrations
-│   └── __init__.py
-├── models.py
-├── tests.py
-└── views.py
+
+    blog
+    ├── admin.py
+    ├── __init__.py
+    ├── migrations
+    │   └── __init__.py
+    ├── models.py
+    ├── tests.py
+    └── views.py
+
 Otra vez, como corrimos este comando desde el container siendo root, desde una terminal fuera del container cambiamos el owner para poder modificar los archivos, para esto ingresamos a la carpeta blog y ejecutamos.
 sudo chown -R $USER:$USER ./
 Al crear este nuevo módulo tenemos que habilitarlo y de paso también habilitamos django rest framework para que podamos utilizarlo desde nuestro proyecto django. Los módulos/aplicaciones habilitados en django se especifican dentro del archivo settings.py, que es el mismo archivo donde pusimos la configuración de la base de datos.
 
 Reemplazamos:
-'''python
+```python
 INSTALLED_APPS = (
     'django.contrib.admin',
     'django.contrib.auth',
@@ -172,7 +174,7 @@ INSTALLED_APPS = (
     'django.contrib.messages',
     'django.contrib.staticfiles',
 )
-'''
+```
 Por 
 INSTALLED_APPS = (
     'django.contrib.admin',
