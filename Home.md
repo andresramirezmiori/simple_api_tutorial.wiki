@@ -13,25 +13,26 @@ Para preparar el entorno lo único necesario es instalar **docker** y **docker-c
  
 Luego para correr el entorno y empezar a programar nuestra api alcanza con bajar la configuracion del mismo desde el repositorio git y ejecutarlo:
 Dentro de la carpeta deseada
-git clone https://github.com/andresramirezmiori/simple_api_tutorial.git
-Esto bajará una carpeta llamada simple_api_tutorial con la siguiente estructura de archivos
-├── django
-│   ├── Dockerfile
-│   ├── requirements.txt
-│   ├── supervisord.conf
-│   └── supervisord.log
-├── docker-compose.yml
-├── postgres
-│   ├── database.env
-└── README.md
- A grandes rasgos y sin entrar en mucho detalle tenemos:
- Carpeta django: Contiene las configuraciones para crear el container docker correspondiente al entorno django que es donde se va a correr el código de la api.
-Carpeta postgres: Configuraciones para correr el entorno postgres que es la base de datos a utilizar para persistir nuestros modelos.
-Archivo docker-compose.yml: Con este archivo se indica como correr todo el entorno y linkear los diferentes containers.
+    git clone https://github.com/andresramirezmiori/simple_api_tutorial.git
+Esto bajará una carpeta llamada **simple_api_tutorial** con la siguiente estructura de archivos
+    ├── django
+    │   ├── Dockerfile
+    │   ├── requirements.txt
+    │   ├── supervisord.conf
+    │   └── supervisord.log
+    ├── docker-compose.yml
+    ├── postgres
+    │   ├── database.env
+    └── README.md
+ 
+A grandes rasgos y sin entrar en mucho detalle tenemos:
+* Carpeta django: Contiene las configuraciones para crear el container docker correspondiente al entorno django que es donde se va a correr el código de la api.
+* Carpeta postgres: Configuraciones para correr el entorno postgres que es la base de datos a utilizar para persistir nuestros modelos.
+* Archivo docker-compose.yml: Con este archivo se indica como correr todo el entorno y linkear los diferentes containers.
 
 Entramos en la carpeta creada y corremos el entorno:
-cd simple_api_tutorial
-docker-compose up -d
+    cd simple_api_tutorial
+    docker-compose up -d
 
 Con este último comando debería bajarse el container correspondiente a postgres, crearse el correspondiente a django, y quedar ambos linkeados y corriendo en background, para corroborar que todo haya funcionado correctamente corremos
 
