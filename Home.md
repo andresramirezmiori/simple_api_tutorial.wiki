@@ -13,7 +13,9 @@ Para preparar el entorno lo único necesario es instalar **docker** y **docker-c
  
 Luego para correr el entorno y empezar a programar nuestra api alcanza con bajar la configuracion del mismo desde el repositorio git y ejecutarlo:
 Dentro de la carpeta deseada
+
     git clone https://github.com/andresramirezmiori/simple_api_tutorial.git
+
 Esto bajará una carpeta llamada **simple_api_tutorial** con la siguiente estructura de archivos
 
     ├── django
@@ -36,16 +38,16 @@ Entramos en la carpeta creada y corremos el entorno:
     cd simple_api_tutorial
     docker-compose up -d
 
-Con este último comando debería bajarse el container correspondiente a postgres, crearse el correspondiente a django, y quedar ambos linkeados y corriendo en background, para corroborar que todo haya funcionado correctamente corremos
+Con este último comando debería bajarse el container correspondiente a **postgres**, crearse el correspondiente a **django**, y quedar ambos linkeados y corriendo en background, para corroborar que todo haya funcionado correctamente corremos
 
-docker ps 
-CONTAINER ID        IMAGE                      COMMAND                  CREATED             STATUS              PORTS                     NAMES
-06e6364efcb3        simpleapitutorial_django   "/usr/bin/supervisord"   2 minutes ago       Up 2 minutes        0.0.0.0:32780->8000/tcp   simpleapitutorial_django_1
-90a94e1acb28        postgres:9.4               "/docker-entrypoint.s"   4 minutes ago       Up 4 minutes        5432/tcp                  simpleapitutorial_db_1
+    docker ps 
+    CONTAINER ID        IMAGE                      COMMAND                  CREATED             STATUS              PORTS                     NAMES
+    06e6364efcb3        simpleapitutorial_django   "/usr/bin/supervisord"   2 minutes ago       Up 2 minutes        0.0.0.0:32780->8000/tcp   simpleapitutorial_django_1
+    90a94e1acb28        postgres:9.4               "/docker-entrypoint.s"   4 minutes ago       Up 4 minutes        5432/tcp                  simpleapitutorial_db_1
 
-Obteniendo al menos las imagenes simpleapitutorial_django_1 y simpleapitutorial_db_1 en la lista de imagenes que estan corriendo. Con esto ya tenemos postgres, django, python, django rest framework y otras dependencias, que utilizaremos al momento de construir la api, corriendo en nuestra pc y listo iniciar nuestro proyecto.
+Obteniendo al menos las imagenes simpleapitutorial_django_1 y simpleapitutorial_db_1 en la lista de imagenes que estan corriendo. Con esto ya tenemos **postgres**, **django**, **python**, **django rest framework** y otras dependencias, que utilizaremos al momento de construir la api, corriendo en nuestra pc y listo iniciar nuestro proyecto.
 
-Pre-Código:
+##Pre-Código:
 Antes de iniciar con el código un par de cosas que me gustaría aclarar (el que quiera puede ir directo a la parte del código). Django Rest Framework corre dentro de Django que es un framework MVC de python. Dentro de Django la práctica normal es crear un proyecto y dentro del mismo crear los módulos correspondientes al mismo, y como en la mayoria de los frameworks posee: 
 Un ORM para abstraer las consultas con la base de datos, sin que el lenguaje de las mismas dependa del motor de base de datos que se está utilizando, 
 Una forma de escribir vistas y un lenguaje para extender html pasando variables y realizando condiciones/bucles dentro del mismo 
