@@ -296,10 +296,11 @@ class ComentarioSerializer(serializers.HyperlinkedModelSerializer):
 
 
 ```
-Notar que en ambas clases definidas se declaró la lista de campos (fileds) que deseamos mostrar, y el model con el que machea el serializer dado que heredan de HyperlinkedModelSerializer, la parte de Hyperlinked hace que nuestra api sea navegable, haciendo que las relaciones a otros modelos se muestren como urls a sus apis. Ahora como no tenía ganas de crear una api (viewset, serializer, url) para usuario, se especificó que explícitamente se use el id del mismo para mostrar.
-ViewSets:
+Notar que en ambas clases definidas se declaró la lista de campos (**fileds**) que deseamos mostrar, y el **model** con el que machea el serializer dado que heredan de Hyperlinked**Model**Serializer, la parte de **Hyperlinked** hace que nuestra api sea navegable, haciendo que las relaciones a otros modelos se muestren como urls a sus apis. Ahora como no tenía ganas de crear una api (viewset, serializer, url) para usuario, se especificó que explícitamente se use el id del mismo para mostrar.
+
+####ViewSets:
 Creamos un archivo api.py dentro de la carpeta models y dentro del mismo ponemos el siguiente código:
-<<<
+```python
 # -*- coding: utf-8 -*-
 from rest_framework import viewsets, status, filters
 from blog.models import Post, Comentario
@@ -316,13 +317,13 @@ class ComentarioViewSet(viewsets.ModelViewSet):
     model = Comentario
     serializer_class = ComentarioSerializer
     queryset = Comentario.objects.all()
->>>
-Acá no tenemos demasiado para decir, para cada ViewSet, que es el lugar donde ya contamos con un list, retrive, create y update por defecto le indicamos para que recurso/modelo lo estamos creando, que serializer queremos que use para serializar los datos y un queryset, que serian los recursos por defecto a mostrar (aca podriamos prefiltrar si quisieramos)
+```
+Acá no tenemos demasiado para decir. Para cada ViewSet, que es el lugar donde ya contamos con un list, retrive, create y update por defecto, le indicamos para que recurso/modelo lo estamos creando, que serializer queremos que use para serializar los datos y un queryset, que serian los recursos por defecto a mostrar (aca podriamos prefiltrar si quisieramos)
 
 Urls:
 
-Bueno como ultimo paso solo nos falta indicar como se resuelven las urls, para esto creamos un archivo llamado urls.py dentro de la carpeta blog y dentro del mismo definimos:
-<<<
+Bueno como último paso solo nos falta indicar como se resuelven las urls, para esto creamos un archivo llamado _urls.py_ dentro de la carpeta blog y dentro del mismo definimos:
+```python
 # -*- coding: utf-8 -*-
 from django.conf.urls import patterns, url, include
 from rest_framework import routers
@@ -336,9 +337,11 @@ router.register(r'comentarios', ComentarioViewSet)
 urlpatterns = patterns('',
     url(r'^api/v1/', include(router.urls)),
 )
->>>
+```
 
-Como habiamos comentado antes en el archivo urls.py que se encuentra dentro de la carpeta api_example, le indicamos que todo lo que inicie con /blog/ lo busque a partir de este archivo que estamos definiendo y en este archivo indicamos que si continua con api/v1/posts/.. use PostViewSet y en el caso de api/v1/comentarios/... ComentarioViewSet. A partir de este momento si no cometimos ningún error en el código y el servidor django sigue corriendo, podemos en nuestro navegador escribir http://localhost:8000/blog/api/v1/ y veriamos el api_root donde estan los links a las dos apis que acabamos de definir
+Como habiamos comentado antes en el archivo _urls.py_ que se encuentra dentro de la carpeta _api_example_, le indicamos que todo lo que inicie con _/blog/_ lo busque a partir de este archivo que estamos definiendo y en este archivo indicamos que si continua con _api/v1/posts/_ use **PostViewSet** y en el caso de _api/v1/comentarios/_ **ComentarioViewSet**. A partir de este momento si no cometimos ningún error en el código y el servidor django sigue corriendo, podemos en nuestro navegador escribir http://localhost:8000/blog/api/v1/ y veriamos el api_root donde estan los links a las dos apis que acabamos de definir
+
+![apiRoot](https://github.com/andresramirezmiori/simple_api_tutorial/raw/master/tutorial_images/api_root.png)
 
 
 
