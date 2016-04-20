@@ -74,7 +74,7 @@ Hasta el momento se podría entender lo que tenemos como algo parecido a la sigu
 
 ![DRF](https://github.com/andresramirezmiori/simple_api_tutorial/tree/master/tutorial_images/simple_api.png)
 
-[[https://github.com/andresramirezmiori/simple_api_tutorial/tree/master/tutorial_images/simple_api.png|alt=DRF]]
+[[https://github.com/andresramirezmiori/simple_api_tutorial/tree/master/tutorial_images/simple_api.jpg|alt=jpg]]
 
 
 Hay un grupo de clientes los cuales van a realizar peticiones GET, POST y UPDATE, mediante algún navegador, o CURL, o algún lenguaje de programación. También tenemos una Base de Datos donde se persisten los recurso y en el medio Django. Dentro de Django contamos con un router que se encarga de direccionar las peticiones que llegan, al encargado de manejarlas, el ORM que se encarga de la comunicación, creación y obtención de los recursos en la base de datos como objetos python y en el medio de esto es donde interviene DRF dándonos las herramientas para que a partir de la peticiones recibidas podamos retornar representaciones json de los recursos requeridos. Para esta tarea final necesitamos escribir dos clases:
