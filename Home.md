@@ -74,35 +74,41 @@ Hasta el momento se podría entender lo que tenemos como algo parecido a la sigu
 
 ![DRF](https://github.com/andresramirezmiori/simple_api_tutorial/raw/master/tutorial_images/simple_api.png)
 
-[[https://github.com/andresramirezmiori/simple_api_tutorial/raw/tree/master/tutorial_images/simple_api.jpg|alt=jpg]]
-
-
-Hay un grupo de clientes los cuales van a realizar peticiones GET, POST y UPDATE, mediante algún navegador, o CURL, o algún lenguaje de programación. También tenemos una Base de Datos donde se persisten los recurso y en el medio Django. Dentro de Django contamos con un router que se encarga de direccionar las peticiones que llegan, al encargado de manejarlas, el ORM que se encarga de la comunicación, creación y obtención de los recursos en la base de datos como objetos python y en el medio de esto es donde interviene DRF dándonos las herramientas para que a partir de la peticiones recibidas podamos retornar representaciones json de los recursos requeridos. Para esta tarea final necesitamos escribir dos clases:
-Una clase Serializer que es la que se va a encargar de transformar objetos obtenidos por el ORM, de la base de datos, a la representación json y también desde la representación a objetos del modelo especificado. Otra cosa que hace el serializer es indicar que campos del objeto se van a publicar y/o requerir.
-La segunda clase es la que se llama un ViewSet, esta clase agrupa las funcionalidades list, create, update, retrive, destroy y partial_update y usando el serializer anterior puede a partir del tipo de petición que se le hace retornar la lista de todos los objetos, o unos solo, o crear, etc.
-Entonces resumiendo lo que sucedes es que llega una petición para un recurso, como el recurso esta asociado al viewset definido en el item 2, según el tipo de petición esto se deriva a alguna de las funciones que el viewset tiene definidas (list, create, retive, etc). Finalmente el viewset utilizando la clase serializer, serializa o deserializa, los objectos obtenidos o a persistir, según corresponda.
-Manos en el Código:
+Hay un grupo de clientes los cuales van a realizar peticiones **GET**, **POST** y **UPDATE**, mediante algún navegador, o **CURL**, o algún lenguaje de programación. También tenemos una Base de Datos donde se persisten los recurso y en el medio **Django**. Dentro de Django contamos con un router que se encarga de direccionar las peticiones que llegan, al encargado de manejarlas, el **ORM** que se encarga de la comunicación, creación y obtención de los recursos en la base de datos como objetos **python**, y en el medio de esto es donde interviene **DRF** dándonos las herramientas para que a partir de la peticiones recibidas podamos retornar representaciones json de los recursos requeridos. Para esta tarea final necesitamos escribir dos clases:
+* Una clase Serializer que es la que se va a encargar de transformar objetos obtenidos por el **ORM**, de la base de datos, a la representación json. Y también desde la representación a objetos del modelo especificado. Otra cosa que hace el serializer es indicar que campos del objeto se van a publicar y/o requerir.
+* La segunda clase es la que se llama un **ViewSet**, esta clase agrupa las funcionalidades list, create, update, retrive, destroy y partial_update. Usando el serializer anterior puede a partir del tipo de petición que se le hace retornar la lista de todos los objetos, uno solo, crear un objeto, etc.
+Entonces resumiendo lo que sucede es que llega una petición para un recurso, como el recurso esta asociado al viewset definido en el item 2, según el tipo de petición esto se deriva a alguna de las funciones que el viewset tiene definidas (list, create, retive, etc). Finalmente el viewset utilizando la clase serializer, serializa o deserializa, los objectos obtenidos o a persistir según corresponda.
+##Manos en el Código:
 Ahora si llegamos finalmente a la parte que nos interesa. Antes que nada deberíamos tener el entorno corriendo, para verificarlo corremos:
-docker ps 
-Deberíamos ver que se encuentran las imágenes simpleapitutorial_django_1 y simpleapitutorial_db_1, en caso de no ser asi dentro de la carpeta donde tenemos el archivo docker-compose.yml ejecutamos 
-docker-compose up -d
-Notar que en lugar de ejecutar docker-compose up podriamos haber usado docker-compose start, ya que los containers se encontraban construidos desde la primera sección y el up lo que va a hacer es reconstruirlos.
+
+    docker ps 
+
+Deberíamos ver que se encuentran las imágenes simpleapitutorial_django_1 y simpleapitutorial_db_1, en caso de no ser asi dentro de la carpeta donde tenemos el archivo docker-compose.yml ejecutamos:
+ 
+    docker-compose up -d
+
+Notar que en lugar de ejecutar _docker-compose up_ podriamos haber usado _docker-compose start_, ya que los containers se encontraban construidos desde la primera sección y el up lo que va a hacer es reconstruirlos.
 Buenos ahora vamos a crear nuestro proyecto django, para esto necesitmas ingresar al container django ejecuando:
-docker exec -it simpleapitutorial_django_1 bash
+
+    docker exec -it simpleapitutorial_django_1 bash
+
 Esto debería dejarnos en la terminal bash del container dentro de la carpeta code y dentro de esta misma carpeta vamos a ejecutar la siguiente instrucción:
-django-admin.py startproject api_example
+
+    django-admin.py startproject api_example
+
 Lo cual debería generar la siguiente estructura de archivos
-api_example
-├── api_example
-│   ├── __init__.py
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-└── manage.py
 
-Nota: aca podría agregar algunas aclaraciones sobre algunos de estos archivos, por ejemplo el manage.py y el settings.py, pero quitaría un poco la idea de solo mostrar la versatilidad de drf, TODO: dejar un apartado abajo para estas cosas en todo caso.
+    api_example
+    ├── api_example
+    │   ├── __init__.py
+    │   ├── settings.py
+    │   ├── urls.py
+    │   └── wsgi.py
+    └── manage.py
 
-Desde afuera del container docker, podemos ver que esta carpeta está creada en simple_django_tutorial/django/ dado que esta última está montada en el container dentro de la carpeta code. Consecuentemente todos lo que creamos en nuestra pc dentro de esta carpeta, estará visible para el container y viceversa. Ahora como estos archivos los creamos desde el container, con el usuario root del mismo, no van a ser escribibles hasta que desde una terminal de nuestra pc cambiemos su owner con:
+> Nota: aca podría agregar algunas aclaraciones sobre algunos de estos archivos, por ejemplo el manage.py y el settings.py, pero quitaría un poco la idea de solo mostrar la versatilidad de drf.
+
+Desde afuera del container docker, podemos ver que esta carpeta está creada en _simple_django_tutorial/django/_ dado que esta última está montada en el container dentro de la carpeta code. Consecuentemente todos lo que creamos en nuestra pc dentro de esta carpeta, estará visible para el container y viceversa. Ahora como estos archivos los creamos desde el container, con el usuario root del mismo, no van a ser escribibles hasta que desde una terminal de nuestra pc cambiemos su owner con:
 sudo chown -R $USER:$USER ./
 Listo ahora para comprobar que todo esta funcionando y listo para conectarnos a la base de django e iniciar el código, dentro del container ingresamos a la carpeta api_example y ejecutamos 
 python manage.py runserver 0.0.0.0:8000
