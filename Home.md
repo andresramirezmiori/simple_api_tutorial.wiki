@@ -354,8 +354,11 @@ Bueno con esto a grandes rasgos tenemos todo lo necesario para manejar mediante 
 
 ###Version 2
 Ahora un par de cosas que me gustaría agregar, para mostrar un poco más la versatilidad de **DRF**, ya que al día de hoy me parecen de suma ayuda
+
 1. Hacer que la api nos pida autenticación
+
 2. Crear los comentarios a partir de un post, haciendo un http post a la dirección _blog/api/v1/post/<id_post>/comentarios/_. De esta forma en lugar de crear comentarios libres indicandoles a los mismo cual es el post para el cual se realizan, vamos a hacer que la API **Comentarios** sea ReadOnly y estos solo puedan ser creados a partir de un post existente
+
 3. Hacer que el usuario que crea el comentario y/o el post se asigne automáticamente al recurso, y no tengamos que seleccionarlo
 
 Para el item 1, lo único que tenemos que hacer es indicarle a **DRF** el/los métedos de autenticación que queremos que utilice por defecto. Abrimos el archivo _settings.py_ que se encuentra en la carpeta _api_example_ y agregamos las siguientes lineas
