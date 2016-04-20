@@ -129,15 +129,20 @@ Lo que indica que nuestro proyecto django esta corriendo y escuchando en el puer
 ![wellcome](https://github.com/andresramirezmiori/simple_api_tutorial/raw/master/tutorial_images/wellcome.png)
 
 Configuraciones Django:
-Vamos a configurar el acceso a la base de datos y django rest framework dentro de nuestro proyecto, yo particularmente como IDE utilizo PyCharm, pero cada uno puede usar su editor de preferencia. Desde el editor que se haya elegido abrimos el archivo api_example/settings.py, que es el archivos con las configuraciones del proyecto, dentro del mismo reemplazamos la sección donde dice 
+Vamos a configurar el acceso a la base de datos y django rest framework dentro de nuestro proyecto, yo particularmente como IDE utilizo PyCharm, pero cada uno puede usar su editor de preferencia. Desde el editor que se haya elegido abrimos el archivo _api_example/settings.py_, que es el archivos con las configuraciones del proyecto, dentro del mismo reemplazamos la sección donde dice:
+
+```python 
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
     }
 }
+```
+
 Por
 
+```python
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
@@ -148,24 +153,30 @@ DATABASES = {
         'PORT': '',
     }
 }
+```
+Con esto estaríamos en condiciones de conectarnos a la base de datos desde Django. Como particularidad Django usa un sistema de migrations para persistir los cambios en los modelos dentro de la base de datos y poder volverlos atrás en caso de ser necesario. Por defecto django crea modelos para el sistema de autenticación que trae, entre otras cosas, esto hace necesario correr unas migrations, que ya vienen creadas, en nuestra base de datos que acabamos de configurar. Si en ningún momento se interrumpio el servidor django que levantamos anteriormente corriendo la instruccion `python manage.py runserver 0.0.0.0:8000`, vamos a notar que al modificar el archivos setting.py automaticamente se vuelve a reiniciar y seguramente mostró el siguiente mensaje
 
-Con esto estaríamos en condiciones de conectarnos a la base de datos desde django. Como particularidad Django usa un sistema de migrations para persistir los cambios en los modelos dentro de la base de datos y poder volverlos atrás en caso de ser necesario. Por defecto django crea modelos para el sistema de autenticación que trae entre otras cosas, lo que hace necesario correr las migrations, que ya vienen creadas, en nuestra base de datos que acabamos de configurar. Si en ningún momento se interrumpio el servidor django que levantamos anteriormente corriendo la instruccion “python manage.py runserver 0.0.0.0:8000”, vamos a notar que al modificar el archivos setting.py automaticamente se vuelve a reiniciar y seguramente mostró el siguiente mensaje
+    You have unapplied migrations; your app may not work properly until they are applied.
+    Run 'python manage.py migrate' to apply them.
 
-You have unapplied migrations; your app may not work properly until they are applied.
-Run 'python manage.py migrate' to apply them.
+    April 08, 2016 - 22:28:17
+    Django version 1.8.4, using settings 'api_example.settings'
+    Starting development server at http://0.0.0.0:8000/
+    Quit the server with CONTROL-C.
 
-April 08, 2016 - 22:28:17
-Django version 1.8.4, using settings 'api_example.settings'
-Starting development server at http://0.0.0.0:8000/
-Quit the server with CONTROL-C.
+Se puede ver que está indicando que tenemos migrations sin aplicar, las cuales podemos ejecutar, interrumpiendo el  servidor django con `Ctrl+C` y ejecutando la instrucción:
 
-Se puede ver que está indicando que tenemos migrations sin aplicar, las cuales podemos ejecutar, interrumpiendo el  servidor django con Ctrl+C y ejecutando la instrucción:
-python manage.py migrate
-Ya que estamos y se crearon las tablas del sistema de autenticación de django procedemos a crear un superusuario con la instrucción
-python manage.py createsuperuser
-Esto nos va a pedir el nombre de usuario que queremos, un email y el password dos veces. Para probar solo hace falta volver a correr el servidor django con “python manage.py runserver 0.0.0.0:8000” y en nuestro navegador ingresamos al admin del proyecto (http://localhost:8000/admin), con el usuario y contraseña que acabamos de especificar, donde podemos crear grupos y usarios
+    python manage.py migrate
 
-Código:
+Ya que se crearon las tablas del sistema de autenticación de django procedemos a crear un superusuario con la instrucción
+
+    python manage.py createsuperuser
+
+Esto nos va a pedir el nombre de usuario que queremos, un email y el password dos veces. Para probar solo hace falta volver a correr el servidor django con `python manage.py runserver 0.0.0.0:8000` y en nuestro navegador ingresamos al admin del proyecto (http://localhost:8000/admin), con el usuario y contraseña que acabamos de especificar, donde podemos crear grupos y usarios:
+
+![admin](https://github.com/andresramirezmiori/simple_api_tutorial/raw/master/tutorial_images/admin.png)
+
+##Código:
 Ahora si, como no pienso ser original vamos a escribir el código correspondiente a un blog, que va a tener solo dos modelos Post y Comentario. La idea es que los usuarios puedan crear Post y hacer comentarios a los mismo. Algunas de las decisiones no van a ser las más acertadas  pero la idea no es venderle esto a nadie, y cada uno puedo modificar el código a su antojo. Antes de iniciar entonces creemos dentro del proyecto el módulo (app) Blog. Para esto interrumpimos el servidor django con Ctrl+C dentro del container, y corremos: 
 python manage.py startapp blog 
 Esto va a crear una carpeta llamada blog con la siguiente estructura de archivos
