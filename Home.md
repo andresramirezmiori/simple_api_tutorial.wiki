@@ -71,6 +71,9 @@ dentro del cual podamos realizar las siguientes operaciones http
 
 Dentro de la mayoría de los casos, estos recursos van a estar persistidos en la base de datos y lo que se va a obtener y enviar a la api, es una representación de los mismo en formato json. Como mi idea es dar un muy breve introducción a DRF voy a mantenerme en esta mayoria de casos. Vamos a armar un par de recursos, persistirlos en la base de datos y armar una api para los mismos.
 Hasta el momento se podría entender lo que tenemos como algo parecido a la siguiente imagen
+
+![DRF](https://github.com/andresramirezmiori/simple_api_tutorial/tree/master/tutorial_images/simple_api.png)
+
 [[https://github.com/andresramirezmiori/simple_api_tutorial/tree/master/tutorial_images/simple_api.png|alt=DRF]]
 
 
