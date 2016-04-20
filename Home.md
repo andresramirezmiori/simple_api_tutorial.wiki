@@ -177,8 +177,10 @@ Esto nos va a pedir el nombre de usuario que queremos, un email y el password do
 ![admin](https://github.com/andresramirezmiori/simple_api_tutorial/raw/master/tutorial_images/admin.png)
 
 ##Código:
-Ahora si, como no pienso ser original vamos a escribir el código correspondiente a un blog, que va a tener solo dos modelos Post y Comentario. La idea es que los usuarios puedan crear Post y hacer comentarios a los mismo. Algunas de las decisiones no van a ser las más acertadas  pero la idea no es venderle esto a nadie, y cada uno puedo modificar el código a su antojo. Antes de iniciar entonces creemos dentro del proyecto el módulo (app) Blog. Para esto interrumpimos el servidor django con Ctrl+C dentro del container, y corremos: 
-python manage.py startapp blog 
+Ahora si, como no pienso ser original vamos a escribir el código correspondiente a un blog, que va a tener solo dos modelos **Post** y **Comentario**. La idea es que los usuarios puedan crear Post y hacer comentarios a los mismo. Algunas de las decisiones no van a ser las más acertadas  pero la idea no es venderle esto a nadie, y cada uno puedo modificar el código a su antojo. Antes de iniciar entonces crearemos dentro del proyecto el módulo (app) **Blog**. Para esto interrumpimos el servidor django con `Ctrl+C` dentro del container, y corremos:
+ 
+    python manage.py startapp blog
+ 
 Esto va a crear una carpeta llamada blog con la siguiente estructura de archivos
 
     blog
@@ -191,8 +193,10 @@ Esto va a crear una carpeta llamada blog con la siguiente estructura de archivos
     └── views.py
 
 Otra vez, como corrimos este comando desde el container siendo root, desde una terminal fuera del container cambiamos el owner para poder modificar los archivos, para esto ingresamos a la carpeta blog y ejecutamos.
-sudo chown -R $USER:$USER ./
-Al crear este nuevo módulo tenemos que habilitarlo y de paso también habilitamos django rest framework para que podamos utilizarlo desde nuestro proyecto django. Los módulos/aplicaciones habilitados en django se especifican dentro del archivo settings.py, que es el mismo archivo donde pusimos la configuración de la base de datos.
+
+    sudo chown -R $USER:$USER ./
+
+Al crear este nuevo módulo tenemos que habilitarlo y de paso también habilitamos django rest framework para que podamos utilizarlo desde nuestro proyecto django. Los módulos/aplicaciones habilitados en django se especifican dentro del archivo _settings.py_, que es el mismo archivo donde pusimos la configuración de la base de datos.
 
 Reemplazamos:
 ```python
@@ -205,7 +209,8 @@ INSTALLED_APPS = (
     'django.contrib.staticfiles',
 )
 ```
-Por 
+Por
+```python 
 INSTALLED_APPS = (
     'django.contrib.admin',
     'django.contrib.auth',
@@ -216,21 +221,26 @@ INSTALLED_APPS = (
     'rest_framework',
     'blog',
 )
-O más bien agregamos las líneas 'rest_framework' y ‘blog’ a la lista de INSTALLED_APPS. 
+```
+O más bien agregamos las líneas _rest_framework_ y _blog_ a la lista de _INSTALLED_APPS_. 
 
-Ahora en el archivo urls.py que se encuentra dentro de la carpeta api_example agregamos la linea 
-url(r'^blog/', include('blog.urls')), 
+Ahora en el archivo _urls.py_ que se encuentra dentro de la carpeta api_example agregamos la linea 
+```python
+url(r'^blog/', include('blog.urls')),
+``` 
 al arreglo urlpatterns, debería quedar algo de la forma:
+```python
 urlpatterns = [
     url(r'^admin/', include(admin.site.urls)),
     url(r'^blog/', include('blog.urls')),
 ]
+```
 Esto le indica a django que dentro de un archivo urls que se encuentra en el módulo blog, va a encontrar a donde dirigir todas las peticiones que inicien en http://tu_hots/blog/
 Claramente aún tenemos que crear este archivo 
-Version 1
-Modelos:
+###Version 1
+####Modelos:
 Dentro del archivo models.py que se encuentra en la carpeta blog, agregamos el siguiente código
-<<<
+```python
 # -*- coding: utf-8 -*-
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
@@ -249,17 +259,21 @@ class Comentario(models.Model):
     usuario = models.ForeignKey(User)
     #el comentarios puede ser a un post o a otro comentario
     post = models.ForeignKey(Post, related_name="comentarios")
->>>
-Con esto tenemos especificados los dos modelos con los que se publicarían los Post. Como se dijo anteriormente Django usa un sistema de migrations para para crear los modelos en la base de datos, luego tenemos que crear las migrations y ejecutarlas. Para esto, primero detenemos el servidor django con Ctrl+C y ejecutamos
-python manage makemigrations blog
-python manage migrate
-La primera instrucción crear un archivo de migrations (0001_initial.py), con las instrucciones para que luego al ejecutarla se creen los modelos en la base de datos, en la carpeta blog/migrations/, y la segunda instrucción corre estas migrations. Con esto los modelos ya deberían estar en la base de datos y podemos poner otra vez el servidor a correr con 
-python manage runserver 0.0.0.0:8000
-Como único detalle el campo post de la clase Comentario tiene especificado un atributo related_name, esto especifica la relación inversa, lo que quiere decir que desde una instancia de post “a”, se puede acceder a todos sus comentarios haciendo a.comentarios
+```
+Con esto tenemos especificados los dos modelos con los que se publicarían los Post. Como se dijo anteriormente Django usa un sistema de migrations para para crear los modelos en la base de datos, luego tenemos que crear las migrations y ejecutarlas. Para esto, primero detenemos el servidor django con `Ctrl+C` y ejecutamos
 
-Serializers:
+    python manage makemigrations blog
+    python manage migrate
+
+La primera instrucción crear un archivo de migrations (_0001_initial.py_), con las instrucciones para que luego al ejecutarla se creen los modelos en la base de datos, en la carpeta _blog/migrations/_, y la segunda instrucción corre estas migrations. Con esto los modelos ya deberían estar en la base de datos y podemos poner otra vez el servidor a correr con 
+    
+    python manage runserver 0.0.0.0:8000
+
+Como único detalle el campo **post** de la clase **Comentario** tiene especificado un atributo **related_name**, esto especifica la relación inversa, lo que quiere decir que desde una instancia de post **a**, se puede acceder a todos sus comentarios haciendo **a.comentarios**
+
+####Serializers:
 Creamos un arhchivo serializers.py dentro de la carpeta blog con el siguiente contenido
-<<<
+```python
 # -*- coding: utf-8 -*-
 from django.contrib.auth.models import User
 from rest_framework import serializers
@@ -281,7 +295,7 @@ class ComentarioSerializer(serializers.HyperlinkedModelSerializer):
         fields = ('id', 'url', 'texto', 'post', 'fecha_creacion', 'usuario')
 
 
->>>
+```
 Notar que en ambas clases definidas se declaró la lista de campos (fileds) que deseamos mostrar, y el model con el que machea el serializer dado que heredan de HyperlinkedModelSerializer, la parte de Hyperlinked hace que nuestra api sea navegable, haciendo que las relaciones a otros modelos se muestren como urls a sus apis. Ahora como no tenía ganas de crear una api (viewset, serializer, url) para usuario, se especificó que explícitamente se use el id del mismo para mostrar.
 ViewSets:
 Creamos un archivo api.py dentro de la carpeta models y dentro del mismo ponemos el siguiente código:
