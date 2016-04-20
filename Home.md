@@ -78,6 +78,7 @@ Hay un grupo de clientes los cuales van a realizar peticiones **GET**, **POST** 
 * Una clase Serializer que es la que se va a encargar de transformar objetos obtenidos por el **ORM**, de la base de datos, a la representación json. Y también desde la representación a objetos del modelo especificado. Otra cosa que hace el serializer es indicar que campos del objeto se van a publicar y/o requerir.
 * La segunda clase es la que se llama un **ViewSet**, esta clase agrupa las funcionalidades list, create, update, retrive, destroy y partial_update. Usando el serializer anterior puede a partir del tipo de petición que se le hace retornar la lista de todos los objetos, uno solo, crear un objeto, etc.
 Entonces resumiendo lo que sucede es que llega una petición para un recurso, como el recurso esta asociado al viewset definido en el item 2, según el tipo de petición esto se deriva a alguna de las funciones que el viewset tiene definidas (list, create, retive, etc). Finalmente el viewset utilizando la clase serializer, serializa o deserializa, los objectos obtenidos o a persistir según corresponda.
+
 ##Manos en el Código:
 Ahora si llegamos finalmente a la parte que nos interesa. Antes que nada deberíamos tener el entorno corriendo, para verificarlo corremos:
 
@@ -109,16 +110,23 @@ Lo cual debería generar la siguiente estructura de archivos
 > Nota: aca podría agregar algunas aclaraciones sobre algunos de estos archivos, por ejemplo el manage.py y el settings.py, pero quitaría un poco la idea de solo mostrar la versatilidad de drf.
 
 Desde afuera del container docker, podemos ver que esta carpeta está creada en _simple_django_tutorial/django/_ dado que esta última está montada en el container dentro de la carpeta code. Consecuentemente todos lo que creamos en nuestra pc dentro de esta carpeta, estará visible para el container y viceversa. Ahora como estos archivos los creamos desde el container, con el usuario root del mismo, no van a ser escribibles hasta que desde una terminal de nuestra pc cambiemos su owner con:
-sudo chown -R $USER:$USER ./
-Listo ahora para comprobar que todo esta funcionando y listo para conectarnos a la base de django e iniciar el código, dentro del container ingresamos a la carpeta api_example y ejecutamos 
-python manage.py runserver 0.0.0.0:8000
-Debería aparecer algo del siguiente tipo
-April 08, 2016 - 20:04:56
-Django version 1.8.4, using settings 'api_example.settings'
-Starting development server at http://0.0.0.0:8000/
-Quit the server with CONTROL-C.
 
-Lo que indica que nuestro proyecto django esta corriendo y escuchando en el puerto 8000 del container el cual lo tenemos linkeado al 8000 de nuestro host, gracias a la configuración seteada en el archivo docker-compose.yml. Luego si en nuestro navegador ingresamos a http://localhost:8000/, debería aparecer el siguiente contenido
+    sudo chown -R $USER:$USER ./
+
+Listo ahora para comprobar que todo esta funcionando y listo para conectarnos a la base de django e iniciar el código, dentro del container ingresamos a la carpeta api_example y ejecutamos
+ 
+    python manage.py runserver 0.0.0.0:8000
+
+Debería aparecer algo del siguiente tipo
+
+    April 08, 2016 - 20:04:56
+    Django version 1.8.4, using settings 'api_example.settings'
+    Starting development server at http://0.0.0.0:8000/
+    Quit the server with CONTROL-C.
+
+Lo que indica que nuestro proyecto django esta corriendo y escuchando en el puerto 8000 del container el cual lo tenemos linkeado al 8000 de nuestro host, gracias a la configuración seteada en el archivo _docker-compose.yml_. Luego si en nuestro navegador ingresamos a http://localhost:8000/, debería aparecer el siguiente contenido
+
+![wellcome](https://github.com/andresramirezmiori/simple_api_tutorial/raw/master/tutorial_images/wellcome.png)
 
 Configuraciones Django:
 Vamos a configurar el acceso a la base de datos y django rest framework dentro de nuestro proyecto, yo particularmente como IDE utilizo PyCharm, pero cada uno puede usar su editor de preferencia. Desde el editor que se haya elegido abrimos el archivo api_example/settings.py, que es el archivos con las configuraciones del proyecto, dentro del mismo reemplazamos la sección donde dice 
