@@ -72,9 +72,9 @@ dentro del cual podamos realizar las siguientes operaciones http
 Dentro de la mayoría de los casos, estos recursos van a estar persistidos en la base de datos y lo que se va a obtener y enviar a la api, es una representación de los mismo en formato json. Como mi idea es dar un muy breve introducción a DRF voy a mantenerme en esta mayoria de casos. Vamos a armar un par de recursos, persistirlos en la base de datos y armar una api para los mismos.
 Hasta el momento se podría entender lo que tenemos como algo parecido a la siguiente imagen
 
-![DRF](https://github.com/andresramirezmiori/simple_api_tutorial/tree/master/tutorial_images/simple_api.png)
+![DRF](https://github.com/andresramirezmiori/simple_api_tutorial/raw/master/tutorial_images/simple_api.png)
 
-[[https://github.com/andresramirezmiori/simple_api_tutorial/tree/master/tutorial_images/simple_api.jpg|alt=jpg]]
+[[https://github.com/andresramirezmiori/simple_api_tutorial/raw/tree/master/tutorial_images/simple_api.jpg|alt=jpg]]
 
 
 Hay un grupo de clientes los cuales van a realizar peticiones GET, POST y UPDATE, mediante algún navegador, o CURL, o algún lenguaje de programación. También tenemos una Base de Datos donde se persisten los recurso y en el medio Django. Dentro de Django contamos con un router que se encarga de direccionar las peticiones que llegan, al encargado de manejarlas, el ORM que se encarga de la comunicación, creación y obtención de los recursos en la base de datos como objetos python y en el medio de esto es donde interviene DRF dándonos las herramientas para que a partir de la peticiones recibidas podamos retornar representaciones json de los recursos requeridos. Para esta tarea final necesitamos escribir dos clases:
