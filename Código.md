@@ -111,7 +111,7 @@ class PostSerializer(serializers.HyperlinkedModelSerializer):
     usuario = serializers.PrimaryKeyRelatedField(queryset=User.objects.all())
     class Meta:
         model = Post
-        fields = ('id', 'url', 'texto', 'fecha_creacion', 'usuario', 'comentarios')
+        fields = ('id', 'url', 'titulo', 'texto', 'fecha_creacion', 'usuario', 'comentarios')
 
 
 class ComentarioSerializer(serializers.HyperlinkedModelSerializer):
