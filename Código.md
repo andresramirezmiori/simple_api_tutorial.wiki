@@ -175,7 +175,7 @@ Como habiamos comentado antes en el archivo _urls.py_ que se encuentra dentro de
 
 Si ingresamos a **posts** por ejemplo vamos a acceder a una página como la siguiente en la cual ya podemos crear nuevos post, ver todos los post listados o ingresar uno nuevo.
 
-![PostList](https://github.com/andresramirezmiori/simple_api_tutorial/raw/master/tutorial_images/post_list.png)
+![PostList2](https://github.com/andresramirezmiori/simple_api_tutorial/raw/master/tutorial_images/post_list2.png)
 
 Bueno con esto a grandes rasgos tenemos todo lo necesario para manejar mediante una api **Post** y **Comentarios**.
 
