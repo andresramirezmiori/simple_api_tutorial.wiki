@@ -257,7 +257,6 @@ class Comentario(models.Model):
     texto = models.TextField(blank=False, null=False)
     fecha_creacion = models.DateTimeField(null=False, blank=False, auto_now_add=True)
     usuario = models.ForeignKey(User)
-    #el comentarios puede ser a un post o a otro comentario
     post = models.ForeignKey(Post, related_name="comentarios")
 ```
 Con esto tenemos especificados los dos modelos con los que se publicarían los Post. Como se dijo anteriormente Django usa un sistema de migrations para para crear los modelos en la base de datos, luego tenemos que crear las migrations y ejecutarlas. Para esto, primero detenemos el servidor django con `Ctrl+C` y ejecutamos
