@@ -248,16 +248,22 @@ from django.db import models
 
 # Create your models here.
 class Post(models.Model):
+    titulo = models.CharField(blank=False, null=False, max_length=255)
     texto = models.TextField(blank=False, null=False)
     fecha_creacion = models.DateTimeField(null=False, blank=False, auto_now_add=True)
     usuario = models.ForeignKey(User)
 
+    def __unicode__(self):
+        return self.titulo
 
 class Comentario(models.Model):
     texto = models.TextField(blank=False, null=False)
     fecha_creacion = models.DateTimeField(null=False, blank=False, auto_now_add=True)
     usuario = models.ForeignKey(User)
     post = models.ForeignKey(Post, related_name="comentarios")
+
+    def __unicode__(self):
+        return str(self.pk)
 ```
 Con esto tenemos especificados los dos modelos con los que se publicarían los Post. Como se dijo anteriormente Django usa un sistema de migrations para para crear los modelos en la base de datos, luego tenemos que crear las migrations y ejecutarlas. Para esto, primero detenemos el servidor django con `Ctrl+C` y ejecutamos
 
