@@ -1,3 +1,101 @@
+##Manos en el Código:
+Ahora si llegamos finalmente a la parte que nos interesa. Antes que nada deberíamos tener el entorno corriendo, para verificarlo corremos:
+
+    docker ps 
+
+Deberíamos ver que se encuentran las imágenes simpleapitutorial_django_1 y simpleapitutorial_db_1, en caso de no ser asi dentro de la carpeta donde tenemos el archivo docker-compose.yml ejecutamos:
+ 
+    docker-compose up -d
+
+Notar que en lugar de ejecutar _docker-compose up_ podriamos haber usado _docker-compose start_, ya que los containers se encontraban construidos desde la primera sección y el up lo que va a hacer es reconstruirlos.
+Buenos ahora vamos a crear nuestro proyecto django, para esto necesitmas ingresar al container django ejecuando:
+
+    docker exec -it simpleapitutorial_django_1 bash
+
+Esto debería dejarnos en la terminal bash del container dentro de la carpeta code y dentro de esta misma carpeta vamos a ejecutar la siguiente instrucción:
+
+    django-admin.py startproject api_example
+
+Lo cual debería generar la siguiente estructura de archivos
+
+    api_example
+    ├── api_example
+    │   ├── __init__.py
+    │   ├── settings.py
+    │   ├── urls.py
+    │   └── wsgi.py
+    └── manage.py
+
+> Nota: aca podría agregar algunas aclaraciones sobre algunos de estos archivos, por ejemplo el manage.py y el settings.py, pero quitaría un poco la idea de solo mostrar la versatilidad de drf.
+
+Desde afuera del container docker, podemos ver que esta carpeta está creada en _simple_django_tutorial/django/_ dado que esta última está montada en el container dentro de la carpeta code. Consecuentemente todos lo que creamos en nuestra pc dentro de esta carpeta, estará visible para el container y viceversa. Ahora como estos archivos los creamos desde el container, con el usuario root del mismo, no van a ser escribibles hasta que desde una terminal de nuestra pc cambiemos su owner con:
+
+    sudo chown -R $USER:$USER ./
+
+Listo ahora para comprobar que todo esta funcionando y listo para conectarnos a la base de django e iniciar el código, dentro del container ingresamos a la carpeta api_example y ejecutamos
+ 
+    python manage.py runserver 0.0.0.0:8000
+
+Debería aparecer algo del siguiente tipo
+
+    April 08, 2016 - 20:04:56
+    Django version 1.8.4, using settings 'api_example.settings'
+    Starting development server at http://0.0.0.0:8000/
+    Quit the server with CONTROL-C.
+
+Lo que indica que nuestro proyecto django esta corriendo y escuchando en el puerto 8000 del container el cual lo tenemos linkeado al 8000 de nuestro host, gracias a la configuración seteada en el archivo _docker-compose.yml_. Luego si en nuestro navegador ingresamos a http://localhost:8000/, debería aparecer el siguiente contenido
+
+![wellcome](https://github.com/andresramirezmiori/simple_api_tutorial/raw/master/tutorial_images/wellcome.png)
+
+Configuraciones Django:
+Vamos a configurar el acceso a la base de datos y django rest framework dentro de nuestro proyecto, yo particularmente como IDE utilizo PyCharm, pero cada uno puede usar su editor de preferencia. Desde el editor que se haya elegido abrimos el archivo _api_example/settings.py_, que es el archivos con las configuraciones del proyecto, dentro del mismo reemplazamos la sección donde dice:
+
+```python 
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+    }
+}
+```
+
+Por
+
+```python
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': 'postgres',
+        'USER': 'postgres',
+        'PASSWORD': 'mipassword',
+        'HOST': 'db_1',
+        'PORT': '',
+    }
+}
+```
+Con esto estaríamos en condiciones de conectarnos a la base de datos desde Django. Como particularidad Django usa un sistema de migrations para persistir los cambios en los modelos dentro de la base de datos y poder volverlos atrás en caso de ser necesario. Por defecto django crea modelos para el sistema de autenticación que trae, entre otras cosas, esto hace necesario correr unas migrations, que ya vienen creadas, en nuestra base de datos que acabamos de configurar. Si en ningún momento se interrumpio el servidor django que levantamos anteriormente corriendo la instruccion `python manage.py runserver 0.0.0.0:8000`, vamos a notar que al modificar el archivos setting.py automaticamente se vuelve a reiniciar y seguramente mostró el siguiente mensaje
+
+    You have unapplied migrations; your app may not work properly until they are applied.
+    Run 'python manage.py migrate' to apply them.
+
+    April 08, 2016 - 22:28:17
+    Django version 1.8.4, using settings 'api_example.settings'
+    Starting development server at http://0.0.0.0:8000/
+    Quit the server with CONTROL-C.
+
+Se puede ver que está indicando que tenemos migrations sin aplicar, las cuales podemos ejecutar, interrumpiendo el  servidor django con `Ctrl+C` y ejecutando la instrucción:
+
+    python manage.py migrate
+
+Ya que se crearon las tablas del sistema de autenticación de django procedemos a crear un superusuario con la instrucción
+
+    python manage.py createsuperuser
+
+Esto nos va a pedir el nombre de usuario que queremos, un email y el password dos veces. Para probar solo hace falta volver a correr el servidor django con `python manage.py runserver 0.0.0.0:8000` y en nuestro navegador ingresamos al admin del proyecto (http://localhost:8000/admin), con el usuario y contraseña que acabamos de especificar, donde podemos crear grupos y usarios:
+
+![admin](https://github.com/andresramirezmiori/simple_api_tutorial/raw/master/tutorial_images/admin.png)
+
+
 ##Código:
 Ahora si, como no pienso ser original vamos a escribir el código correspondiente a un blog, que va a tener solo dos modelos **Post** y **Comentario**. La idea es que los usuarios puedan crear Post y hacer comentarios a los mismo. Algunas de las decisiones no van a ser las más acertadas  pero la idea no es venderle esto a nadie, y cada uno puedo modificar el código a su antojo. Antes de iniciar entonces crearemos dentro del proyecto el módulo (app) **Blog**. Para esto interrumpimos el servidor django con `Ctrl+C` dentro del container, y corremos:
  
