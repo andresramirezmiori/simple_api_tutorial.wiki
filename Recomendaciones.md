@@ -8,12 +8,11 @@ Los siguientes son los que pretendo que sean mis principales colaboradores y cr�
 
 * [Julian Dondero](https://ar.linkedin.com/in/julian-dondero-587b8531/en): Con Julián también trabajo actualmente y es el correcaminos de la programación. Le encanta la programación web y siempre está un paso adelante en el código. Pareciera que el piensa directamente en HTML porque maqueta al tiempo que uno dibuja en papel y cuando tiene un minuto libre aprende una nueva tecnología. Tiene un montón de proyectos independientes y su [página](http://juliandondero.com/#/) refleja mucho lo que es él. Licenciado en Cs. de la computación le gusta **Ruby**, **Angular**, etc
 
-##Proximamente:
-* Oauth configuración y uso
-
-
 ##Tutoriales recomendados
 * **Django**: https://docs.djangoproject.com/es/1.9/intro/tutorial01/ Tutorial oficial en español, de Django
 * **Django Rest Framework**: http://www.django-rest-framework.org/#quickstart Tutorial official de django rest framework, la verdad que es muy completo y leer provee muchas herramientas a la hora de realizar apis, más que nada cuando uno se quiere desviar un poco del curso normal 
 * **Docker**: https://github.com/docker/docker-birthday-3 tutorial que saco docker por su tercer aniversario, da una idea muy clara de como docker puede agilisar el desarrollo mostrando un entorno que utiliza 4 lenguajes distintos y una base de datos
 * **Docker-compose**: https://docs.docker.com/compose/gettingstarted/ al final trae un par de quick start con ejemplos de **Django**, **Rails** y **WordPress**
+
+##Proximamente:
+* Oauth configuración y uso
