@@ -78,3 +78,6 @@ Hay un grupo de clientes los cuales van a realizar peticiones **GET**, **POST** 
 * Una clase Serializer que es la que se va a encargar de transformar objetos obtenidos por el **ORM**, de la base de datos, a la representación json. Y también desde la representación a objetos del modelo especificado. Otra cosa que hace el serializer es indicar que campos del objeto se van a publicar y/o requerir.
 * La segunda clase es la que se llama un **ViewSet**, esta clase agrupa las funcionalidades list, create, update, retrive, destroy y partial_update. Usando el serializer anterior puede a partir del tipo de petición que se le hace retornar la lista de todos los objetos, uno solo, crear un objeto, etc.
 Entonces resumiendo lo que sucede es que llega una petición para un recurso, como el recurso esta asociado al viewset definido en el item 2, según el tipo de petición esto se deriva a alguna de las funciones que el viewset tiene definidas (list, create, retive, etc). Finalmente el viewset utilizando la clase serializer, serializa o deserializa, los objectos obtenidos o a persistir según corresponda.
+
+***
+**continua leyendo la sección [[Código]]**
