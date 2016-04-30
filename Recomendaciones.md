@@ -14,5 +14,5 @@ Los siguientes son los que pretendo que sean mis principales colaboradores y cr�
 * **Docker**: https://github.com/docker/docker-birthday-3 tutorial que saco docker por su tercer aniversario, da una idea muy clara de como docker puede agilisar el desarrollo mostrando un entorno que utiliza 4 lenguajes distintos y una base de datos
 * **Docker-compose**: https://docs.docker.com/compose/gettingstarted/ al final trae un par de quick start con ejemplos de **Django**, **Rails** y **WordPress**
 
-##Proximamente:
+##Próximamente:
 * Oauth configuración y uso
