@@ -8,4 +8,4 @@
 * [[Recomendaciones]]
     * [Colaboradores](Recomendaciones#Colaboradores)
     * [Tutoriales recomendados](Recomendaciones#tutoriales-recomendados)
-    * [Proximamente](Recomendaciones#proximamente)
+    * [Proximamente](Recomendaciones#pr%C3%B3ximamente)
