@@ -1,5 +1,5 @@
 * [[Home]]
-    * [Motivacion](Home#Motivacion)
+    * [Motivacion](Home#motivacion)
     * [Entorno](Home#preparando-el-entorno)
     * Entendiendo como funciona
 * [[Código]]
