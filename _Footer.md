@@ -1,1 +1,1 @@
-continua leyendo [[Código]]
+**continua leyendo [[Código]]
