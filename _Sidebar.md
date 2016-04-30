@@ -1,4 +1,4 @@
 * [[Home]]
-* * [[Motivacion]]
+* * Motivacion
 * [[Código]]
 * [[Recomendaciones]]
