@@ -1,4 +1,4 @@
-##Manos en el Código:
+##Iniciando el Proyecto:
 Ahora si llegamos finalmente a la parte que nos interesa. Antes que nada deberíamos tener el entorno corriendo, para verificarlo corremos:
 
     docker ps 
