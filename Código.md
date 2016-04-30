@@ -319,3 +319,6 @@ Ahora ingresando al api_root deberíamos ver algo de la forma
 Donde se puede notar tanto que se requiere una autenticación como que apareció un botón **Log in** arriba a la derecha.
 
 Bueno ahora el código con las modificaciones para cumplir con los otros dos items….
+
+***
+**continua leyendo la sección [[Recomendaciones]]**
