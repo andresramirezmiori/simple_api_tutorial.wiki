@@ -1,9 +1,9 @@
 * [[Home]]
     * Motivacion
     * Entorno
-    * Entendiendo
+    * Entendiendo como funciona
 * [[Código]]
-    * Configuración Django
+    * Iniciando el Proyecto
     * Código
 * [[Recomendaciones]]
     * Colaboradores
