@@ -3,7 +3,7 @@
 En mi trabajo actual (al menos al momento de escribir estas líneas), me encuentro usando, entre otras, las dos tecnologías que destaco en el título del documento. El no incluir las otras tecnologías no quiere decir que las mismas no me agraden, pero estas son hasta la fechas las que más me han convencido y también más suelo recomendar.
 La idea de este pseudo-tutorial, si es que en algún momento logra convertirse en tutorial, no es enseñar nada exaustivamente, ni siquiera dar todas las nociones básica. Lo que quiero lograr, es mostrar la utilidad de Django Rest Framework para realizar apis REST y tal vez sirva como punto de partida para que alguien decida utilizarlo. El hecho de usar **docker** para el entorno, es no perder tiempo con el preparado del mismo, si bien hay que instalar **docker** y **docker-compose** para poder seguir el tutorial, no hace falta más que eso ya que las instrucciones para correrlo, detenerlo, etc, van a estar enunciadas. Igualmente al final del tutorial se recomendarán tutoriales más serios para aquellos que decidan utilizar alguna de estas tecnologías.
 
-##Preparando el entorno:
+##[Preparando el entorno](Entorno):
 Para preparar el entorno lo único necesario es instalar **docker** y **docker-compose**, para esto se puden seguir las instrucciones de la siguiente página:  https://docs.docker.com/compose/install/. Al momento de realizar este tutorial se probó con las siguientes versiones de los mismos
 
     docker --version
