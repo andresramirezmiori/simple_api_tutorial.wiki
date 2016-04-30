@@ -1,6 +1,6 @@
 * [[Home]]
     * [Motivacion](Home#Motivacion)
-    * [Entorno](Home#Entorno)
+    * [Entorno](Home#preparando-el-entorno)
     * Entendiendo como funciona
 * [[Código]]
     * Iniciando el Proyecto
