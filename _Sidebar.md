@@ -4,8 +4,8 @@
     * [Entendiendo como funciona](Home#entendiendo-como-funciona)
 * [[Código]]
     * [Iniciando el Proyecto](Código#iniciando-el-proyecto)
-    * Código
+    * [Código](Código#Código)
 * [[Recomendaciones]]
-    * Colaboradores
-    * Tutoriales recomendados
-    * Proximamente
+    * [Colaboradores](Recomendaciones#Colaboradores)
+    * [Tutoriales recomendados](Recomendaciones#tutoriales-recomendados)
+    * [Proximamente](Recomendaciones#proximamente)
