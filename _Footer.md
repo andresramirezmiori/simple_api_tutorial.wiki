@@ -1,1 +1,1 @@
-.right[próxima página [[Código]]]
+right[próxima página [[Código]]]
