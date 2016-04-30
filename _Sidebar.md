@@ -1,7 +1,7 @@
 * [[Home]]
     * Motivacion
     * Entorno
-    * Pre-Codigo
+    * Entendiendo
 * [[Código]]
     * Configuración Django
     * Código
