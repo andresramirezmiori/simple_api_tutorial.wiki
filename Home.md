@@ -47,7 +47,7 @@ Con este último comando debería bajarse el container correspondiente a **postg
 
 Obteniendo al menos las imagenes simpleapitutorial_django_1 y simpleapitutorial_db_1 en la lista de imagenes que estan corriendo. Con esto ya tenemos **postgres**, **django**, **python**, **django rest framework** y otras dependencias, que utilizaremos al momento de construir la api, corriendo en nuestra pc y listo iniciar nuestro proyecto.
 
-##Pre-Código:
+##Entendiendo como funciona:
 Antes de iniciar con el código un par de cosas que me gustaría aclarar (el que quiera puede ir directo a la parte del código). Django Rest Framework corre dentro de Django que es un framework MVC de python. Dentro de Django, la práctica normal es crear un proyecto y dentro del mismo crear los módulos correspondientes al mismo, y como en la mayoria de los frameworks posee: 
 * Un ORM para abstraer las consultas con la base de datos, sin que el lenguaje de las mismas dependa del motor de base de datos que se está utilizando, 
 * Una forma de escribir vistas y un lenguaje para extender html pasando variables y realizando condiciones/bucles dentro del mismo 
